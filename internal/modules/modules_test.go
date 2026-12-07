@@ -529,7 +529,7 @@ func TestTheClaudeModuleRefusesUsageEventsButFetchesFeatureFlags(t *testing.T) {
 		t.Error("the Datadog intake is not refused")
 	}
 	if _, ok := p.Env.Set["DISABLE_TELEMETRY"]; ok {
-		t.Error("DISABLE_TELEMETRY is set, so Claude Code fetches no feature flags and leaves out the LSP tool")
+		t.Error("DISABLE_TELEMETRY is set, so Claude Code fetches no feature flags, which Remote Control needs")
 	}
 }
 

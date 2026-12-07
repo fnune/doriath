@@ -26,8 +26,6 @@ type Session struct {
 	// Place puts a file at a path in the jail, read-only, for config the
 	// agent must not change during the session.
 	Place        func(jailPath string, data []byte) error
-	Touch        func(jailPath string) error
-	Later        func(after time.Duration, work func() error)
 	MCPConfig    string
 	Instructions string
 	Titled       bool
@@ -44,10 +42,6 @@ type Adapter interface {
 	Seeds(s Session) []Seed
 	Start(s Session, argv []string) ([]string, map[string]string, error)
 	End(s Session) error
-}
-
-type Starter interface {
-	Started(s Session) error
 }
 
 type mcpServer struct {
