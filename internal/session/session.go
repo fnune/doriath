@@ -1112,7 +1112,11 @@ func (osHost) Kind(p string) string {
 	case info.Mode().IsRegular():
 		return "file"
 	case info.Mode()&os.ModeSymlink != 0:
-		if target, err := os.Stat(p); err == nil && target.IsDir() {
+		target, err := os.Stat(p)
+		switch {
+		case err != nil:
+			return ""
+		case target.IsDir():
 			return "dir"
 		}
 		return "other"
